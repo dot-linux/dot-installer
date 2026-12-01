@@ -28,8 +28,8 @@ using dot::i18n::format;
 using dot::i18n::tr;
 namespace strings = dot::base::strings;
 
-static constexpr double kLogoWidth = 168;
-static constexpr double kLogoHeight = 78;
+static constexpr double kLogoWidth = 112;
+static constexpr double kLogoHeight = 112;
 // Half a row at a list's end says that it scrolls.
 static constexpr double kLanguageRowsShown = 5.5;
 static constexpr double kTallRowsShown = 3.5;
