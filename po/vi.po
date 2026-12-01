@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: cutefish-installer\n"
-"Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
+"Project-Id-Version: dot-installer\n"
+"Report-Msgid-Bugs-To: https://github.com/dot-linux\n"
 "POT-Creation-Date: 2026-11-14 10:00+0800\n"
 "PO-Revision-Date: 2026-11-14 10:00+0800\n"
 "Last-Translator: \n"
@@ -101,10 +101,10 @@ msgstr "Không thể liệt kê các hệ thống tệp."
 msgid "The partitions cannot be read."
 msgstr "Không thể đọc các phân vùng."
 
-#: src/installerwindow.cpp data/cutefish-installer.desktop
-#: data/cutefish-installer-autostart.desktop
-msgid "Install Cutefish"
-msgstr "Cài đặt Cutefish"
+#: src/installerwindow.cpp data/dot-installer.desktop
+#: data/dot-installer-autostart.desktop
+msgid "Install Dot"
+msgstr "Cài đặt Dot"
 
 #: src/installerwindow.cpp
 msgid "Continue"
@@ -115,8 +115,8 @@ msgid "Back"
 msgstr "Quay lại"
 
 #: src/installerwindow.cpp
-msgid "Try Cutefish"
-msgstr "Dùng thử Cutefish"
+msgid "Try Dot"
+msgstr "Dùng thử Dot"
 
 #. TRANSLATORS: A button: choose the partitions by hand instead of erasing the disk.
 #: src/installerwindow.cpp
@@ -157,20 +157,20 @@ msgid "The installer and the installed system use this language."
 msgstr "Trình cài đặt và hệ thống sau khi cài sẽ dùng ngôn ngữ này."
 
 #: src/pages.cpp
-msgid "Welcome to Cutefish"
-msgstr "Chào mừng đến với Cutefish"
+msgid "Welcome to Dot"
+msgstr "Chào mừng đến với Dot"
 
 #: src/pages.cpp
-msgid "Try Cutefish without changing your computer, or install it now."
-msgstr "Dùng thử Cutefish mà không thay đổi máy tính, hoặc cài đặt ngay bây giờ."
+msgid "Try Dot without changing your computer, or install it now."
+msgstr "Dùng thử Dot mà không thay đổi máy tính, hoặc cài đặt ngay bây giờ."
 
 #: src/pages.cpp
 msgid "Choose a Disk"
 msgstr "Chọn ổ đĩa"
 
 #: src/pages.cpp
-msgid "Cutefish uses the whole disk. Everything on it will be erased."
-msgstr "Cutefish sẽ dùng toàn bộ ổ đĩa. Mọi dữ liệu trên đó sẽ bị xóa."
+msgid "Dot uses the whole disk. Everything on it will be erased."
+msgstr "Dot sẽ dùng toàn bộ ổ đĩa. Mọi dữ liệu trên đó sẽ bị xóa."
 
 #. TRANSLATORS: Beside a disk; {size} is a size such as "12.0 GB".
 #: src/pages.cpp
@@ -289,8 +289,8 @@ msgid "Everything on {partitions} will be erased. This cannot be undone."
 msgstr "Mọi dữ liệu trên {partitions} sẽ bị xóa. Không thể hoàn tác thao tác này."
 
 #: src/pages.cpp
-msgid "Installing Cutefish"
-msgstr "Đang cài đặt Cutefish"
+msgid "Installing Dot"
+msgstr "Đang cài đặt Dot"
 
 #: src/pages.cpp
 msgid "Keep the computer on until the installation is complete."
@@ -317,12 +317,12 @@ msgid "Finishing…"
 msgstr "Đang hoàn tất…"
 
 #: src/pages.cpp
-msgid "Cutefish Is Installed"
-msgstr "Đã cài đặt Cutefish"
+msgid "Dot Is Installed"
+msgstr "Đã cài đặt Dot"
 
 #: src/pages.cpp
-msgid "Restart the computer and remove the installation medium to start using Cutefish."
-msgstr "Hãy khởi động lại máy tính và tháo phương tiện cài đặt để bắt đầu dùng Cutefish."
+msgid "Restart the computer and remove the installation medium to start using Dot."
+msgstr "Hãy khởi động lại máy tính và tháo phương tiện cài đặt để bắt đầu dùng Dot."
 
 #: src/pages.cpp
 msgid "The Installation Failed"
@@ -330,8 +330,8 @@ msgstr "Cài đặt không thành công"
 
 #: src/pages.cpp
 #, python-brace-format
-msgid "Cutefish could not be installed. The details are in {path}."
-msgstr "Không thể cài đặt Cutefish. Chi tiết có trong {path}."
+msgid "Dot could not be installed. The details are in {path}."
+msgstr "Không thể cài đặt Dot. Chi tiết có trong {path}."
 
 #. TRANSLATORS: What a partition is used for: nothing.
 #: src/partitionpage.cpp
@@ -442,8 +442,8 @@ msgstr "Tạo bảng phân vùng mới?"
 
 #: src/partitionpage.cpp
 #, python-brace-format
-msgid "Every partition on {disk} will be deleted when Cutefish is installed."
-msgstr "Mọi phân vùng trên {disk} sẽ bị xóa khi cài đặt Cutefish."
+msgid "Every partition on {disk} will be deleted when Dot is installed."
+msgstr "Mọi phân vùng trên {disk} sẽ bị xóa khi cài đặt Dot."
 
 #: src/partitionpage.cpp
 msgid "Add Partition"
@@ -453,10 +453,10 @@ msgstr "Thêm phân vùng"
 msgid "New Partition"
 msgstr "Phân vùng mới"
 
-#: data/cutefish-installer.desktop
-msgid "Install Cutefish on this computer"
-msgstr "Cài đặt Cutefish trên máy tính này"
+#: data/dot-installer.desktop
+msgid "Install Dot on this computer"
+msgstr "Cài đặt Dot trên máy tính này"
 
-#: data/cutefish-installer.desktop
+#: data/dot-installer.desktop
 msgid "Installer;Install;Setup;Disk;"
 msgstr "Trình cài đặt;Cài đặt;Thiết lập;Ổ đĩa;Installer;Install;Setup;Disk;"

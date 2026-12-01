@@ -23,10 +23,10 @@
 #include <filesystem>
 #include <random>
 
-using namespace cutefish::ui;
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
-namespace strings = cutefish::base::strings;
+using namespace dot::ui;
+using dot::i18n::format;
+using dot::i18n::tr;
+namespace strings = dot::base::strings;
 
 static constexpr double kLogoWidth = 168;
 static constexpr double kLogoHeight = 78;
@@ -86,7 +86,7 @@ static ListView* addChoiceList(Card* card, double rowHeight)
 // has too.
 static bool isSystemAccount(const std::string& name)
 {
-    const std::string passwd = cutefish::base::file::read("/etc/passwd").value_or("");
+    const std::string passwd = dot::base::file::read("/etc/passwd").value_or("");
     for (const std::string& line : strings::split(passwd, '\n')) {
         const std::vector<std::string> fields = strings::split(line, ':');
         if (fields.size() < 3 || fields[0] != name)
@@ -193,8 +193,8 @@ WelcomePage::WelcomePage()
     : Page(Kind::Hero)
 {
     setIcon(std::make_unique<Picture>(dataPath("logo.svg")), kLogoWidth, kLogoHeight);
-    setTitle(tr("Welcome to Cutefish"));
-    setSubtitle(tr("Try Cutefish without changing your computer, or install it now."));
+    setTitle(tr("Welcome to Dot"));
+    setSubtitle(tr("Try Dot without changing your computer, or install it now."));
 }
 
 // A disk as a plate to choose: its icon over its name and its size.
@@ -308,7 +308,7 @@ DiskPage::DiskPage()
 {
     setThemeIcon("drive-harddisk");
     setTitle(tr("Choose a Disk"));
-    setSubtitle(tr("Cutefish uses the whole disk. Everything on it will be erased."));
+    setSubtitle(tr("Dot uses the whole disk. Everything on it will be erased."));
     m_row = content()->addChild<View>();
     m_card = content()->addChild<Card>();
     m_list = addChoiceList(m_card, ChoiceRow::kTallHeight);
@@ -946,7 +946,7 @@ ProgressPage::ProgressPage()
     : Page(Kind::Hero)
 {
     setIcon(std::make_unique<Picture>(dataPath("logo.svg")), kLogoWidth, kLogoHeight);
-    setTitle(tr("Installing Cutefish"));
+    setTitle(tr("Installing Dot"));
     m_bar = content()->addChild<ProgressBar>();
     m_stageText = addLabel(content(), {}, 13);
     m_stageText->setTextAlignment(Label::TextAlignment::Center);
@@ -1022,8 +1022,8 @@ void ResultPage::setBadge(const char* glyph, Color color)
 void ResultPage::setSucceeded()
 {
     setBadge("check", accent::green);
-    setTitle(tr("Cutefish Is Installed"));
-    setSubtitle(tr("Restart the computer and remove the installation medium to start using Cutefish."));
+    setTitle(tr("Dot Is Installed"));
+    setSubtitle(tr("Restart the computer and remove the installation medium to start using Dot."));
     m_error->setText({});
     requestLayout();
 }
@@ -1032,8 +1032,8 @@ void ResultPage::setFailed(const std::string& error)
 {
     setBadge("close", accent::red);
     setTitle(tr("The Installation Failed"));
-    setSubtitle(format(tr("Cutefish could not be installed. The details are in {path}."),
-                       {{"path", "/var/log/cutefish-installer.log"}}));
+    setSubtitle(format(tr("Dot could not be installed. The details are in {path}."),
+                       {{"path", "/var/log/dot-installer.log"}}));
     m_error->setText(error);
     requestLayout();
 }

@@ -23,9 +23,9 @@
 #include <thread>
 #include <unistd.h>
 
-namespace file = cutefish::base::file;
+namespace file = dot::base::file;
 namespace fs = std::filesystem;
-namespace strings = cutefish::base::strings;
+namespace strings = dot::base::strings;
 
 // How much of the whole each stage has done when it ends.
 static constexpr double kPrepared = 0.04;
@@ -43,7 +43,7 @@ static const char* const kEnvironment[] = {
 };
 
 // The pictures a new account gets one of, installed with the wallpapers.
-static constexpr const char* kPresetPictures = "/usr/share/cutefish/avatars";
+static constexpr const char* kPresetPictures = "/usr/share/dot/avatars";
 
 // The lines kept for the error message of a command that failed.
 static constexpr size_t kErrorLines = 4;
@@ -190,7 +190,7 @@ bool InstallJob::partition()
             continue;
         const std::string name = plan.table() != "gpt"           ? std::string()
                 : partition.mountPoint == "/boot/efi"            ? "EFI"
-                : partition.mountPoint == "/"                    ? "Cutefish"
+                : partition.mountPoint == "/"                    ? "Dot"
                 : partition.mountPoint == installer::kMountBiosBoot ? "BIOS"
                                                                  : std::string();
         const std::string line = plan::newPartition(partition.start / sector, partition.size / sector,
@@ -228,7 +228,7 @@ bool InstallJob::partition()
             return fail("The partition " + target.device + " did not appear.");
         if (!target.format)
             continue;
-        const std::string label = target.mountPoint == "/" ? "Cutefish" : target.mountPoint == "/boot/efi" ? "EFI" : "";
+        const std::string label = target.mountPoint == "/" ? "Dot" : target.mountPoint == "/boot/efi" ? "EFI" : "";
         std::vector<std::string> command = mkfsCommand(target.fsType, label);
         command.push_back(target.device);
         if (!exec(command))
@@ -435,7 +435,7 @@ bool InstallJob::installBootloader()
     // The boot menu lists the other systems on this computer.
     std::error_code error;
     fs::create_directories(inTarget("/etc/default/grub.d"), error);
-    if (!writeFile(inTarget("/etc/default/grub.d/cutefish-installer.cfg"), "GRUB_DISABLE_OS_PROBER=false\n"))
+    if (!writeFile(inTarget("/etc/default/grub.d/dot-installer.cfg"), "GRUB_DISABLE_OS_PROBER=false\n"))
         return false;
     return chroot({"update-grub"});
 }
@@ -451,7 +451,7 @@ bool InstallJob::installPackagesFromMedium(const std::vector<std::string>& packa
         return false;
 
     const std::string codename = plan::codename(file::read(inTarget("/etc/os-release")).value_or(""));
-    const std::string list = "/etc/apt/sources.list.d/cutefish-installer-medium.list";
+    const std::string list = "/etc/apt/sources.list.d/dot-installer-medium.list";
     if (codename.empty() || !writeFile(inTarget(list), "deb [trusted=yes] file:/run/live/medium " + codename + " main\n"))
         return fail("Cannot add the live medium's packages.");
     const std::vector<std::string> onlyMedium {"-o", "Dir::Etc::SourceList=" + list, "-o", "Dir::Etc::SourceParts=-",
@@ -479,7 +479,7 @@ void InstallJob::copyLog()
     std::fflush(m_log);
     std::error_code error;
     fs::create_directories(inTarget("/var/log/installer"), error);
-    const std::string destination = inTarget("/var/log/installer/cutefish-installer.log");
+    const std::string destination = inTarget("/var/log/installer/dot-installer.log");
     if (fs::copy_file(m_paths.log, destination, fs::copy_options::overwrite_existing, error))
         ::chmod(destination.c_str(), 0600);
 }

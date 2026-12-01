@@ -27,7 +27,7 @@ const std::vector<InstallerLanguage>& installerLanguages();
 // for any other.
 size_t installerLanguageFor(std::string_view code);
 
-// The language the session runs in: the first of cutefish-services'
+// The language the session runs in: the first of dot-services'
 // languages in the settings file, else the system's.
 std::string sessionLanguage(const std::string& servicesConfig);
 std::string sessionLanguage();

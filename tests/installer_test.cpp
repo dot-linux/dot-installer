@@ -63,11 +63,11 @@ TEST(Installer, optionsRoundTrip)
     EXPECT_EQ(back->password, options.password);
     EXPECT_EQ(back->timeZone, options.timeZone);
 
-    cutefish::base::dbus::VariantMap partial = toMap(options);
+    dot::base::dbus::VariantMap partial = toMap(options);
     partial.erase("hostName");
     EXPECT_FALSE(optionsFromMap(partial));
     partial = toMap(options);
-    partial["disk"] = cutefish::base::dbus::Variant(uint32_t(1));
+    partial["disk"] = dot::base::dbus::Variant(uint32_t(1));
     EXPECT_FALSE(optionsFromMap(partial));
 }
 
@@ -78,9 +78,9 @@ TEST(Installer, languageOption)
     EXPECT_EQ(optionsFromMap(toMap(options))->language, "");
 
     options.language = "de_DE.UTF-8";
-    cutefish::base::dbus::VariantMap map = toMap(options);
+    dot::base::dbus::VariantMap map = toMap(options);
     EXPECT_EQ(optionsFromMap(map)->language, "de_DE.UTF-8");
-    map["language"] = cutefish::base::dbus::Variant(true);
+    map["language"] = dot::base::dbus::Variant(true);
     EXPECT_FALSE(optionsFromMap(map));
 }
 
@@ -91,9 +91,9 @@ TEST(Installer, pictureOption)
     EXPECT_EQ(optionsFromMap(toMap(options))->picture, "");
 
     options.picture = "city-night.jpg";
-    cutefish::base::dbus::VariantMap map = toMap(options);
+    dot::base::dbus::VariantMap map = toMap(options);
     EXPECT_EQ(optionsFromMap(map)->picture, "city-night.jpg");
-    map["picture"] = cutefish::base::dbus::Variant(true);
+    map["picture"] = dot::base::dbus::Variant(true);
     EXPECT_FALSE(optionsFromMap(map));
 
     EXPECT_TRUE(isValidPictureName("city-night.jpg"));

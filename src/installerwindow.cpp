@@ -18,11 +18,11 @@
 #include <chrono>
 #include <filesystem>
 
-using namespace cutefish::ui;
-using cutefish::i18n::tr;
-namespace dbus = cutefish::base::dbus;
+using namespace dot::ui;
+using dot::i18n::tr;
+namespace dbus = dot::base::dbus;
 
-static const cutefish::base::LogCategory kLog("cutefish.installer");
+static const dot::base::LogCategory kLog("dot.installer");
 
 static constexpr double kButtonMinimumWidth = 112;
 static constexpr double kButtonSpacing = 12;
@@ -85,7 +85,7 @@ InstallerWindow::InstallerWindow(Backend& backend)
 {
     // A window of fixed size over the live desktop, above the windows of
     // the system being tried; the compositor opens it centred.
-    m_window.setTitle(tr("Install Cutefish"));
+    m_window.setTitle(tr("Install Dot"));
     m_window.setBackgroundColor(ColorId::SecondBackground);
     m_window.setMinimumSize({kWindowWidth, kWindowHeight});
     m_window.setMaximumSize({kWindowWidth, kWindowHeight});
@@ -148,7 +148,7 @@ void InstallerWindow::buildPages()
 void InstallerWindow::retranslate()
 {
     showStep(m_step);
-    m_window.setTitle(tr("Install Cutefish"));
+    m_window.setTitle(tr("Install Dot"));
     m_language->retranslate();
 
     std::vector<std::unique_ptr<View>> previous;
@@ -182,15 +182,15 @@ void InstallerWindow::retranslate()
 
 void InstallerWindow::languageChosen()
 {
-    // cutefish-services switches the whole session, this program included,
+    // dot-services switches the whole session, this program included,
     // whose languageChanged then calls retranslate(); quietly, as nothing
     // here needs a restart.
     dbus::Connection* bus = Application::instance()->sessionBus();
-    const dbus::Proxy service(bus, "org.cutefish.Services", "/org/cutefish/Services/Language",
-                              "org.cutefish.Services.Language");
+    const dbus::Proxy service(bus, "org.dot.Services", "/org/dot/Services/Language",
+                              "org.dot.Services.Language");
     const std::vector<std::string> languages {m_language->selectedLanguage().code};
     if (!bus || !service.send("setPreferredLanguagesQuietly", languages))
-        CF_WARNING(kLog) << "cutefish-installer: cannot ask the session to change the language";
+        CF_WARNING(kLog) << "dot-installer: cannot ask the session to change the language";
 }
 
 void InstallerWindow::activate()
@@ -300,7 +300,7 @@ void InstallerWindow::updateButtons()
         break;
     case Step::Welcome:
         other->setVisible(true);
-        other->setText(tr("Try Cutefish"));
+        other->setText(tr("Try Dot"));
         break;
     case Step::Disk:
         other->setVisible(true);
@@ -493,8 +493,8 @@ void InstallerWindow::finished(bool success, const std::string& error)
 void InstallerWindow::restart()
 {
     dbus::Connection* bus = Application::instance()->sessionBus();
-    dbus::Proxy session(bus, "org.cutefish.Session", "/Session", "org.cutefish.Session");
+    dbus::Proxy session(bus, "org.dot.Session", "/Session", "org.dot.Session");
     if (!bus || !session.send("reboot"))
-        CF_WARNING(kLog) << "cutefish-installer: cannot ask the session to restart";
+        CF_WARNING(kLog) << "dot-installer: cannot ask the session to restart";
 }
 

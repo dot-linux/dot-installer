@@ -9,8 +9,8 @@
 #include <optional>
 #include <utility>
 
-namespace dbus = cutefish::base::dbus;
-using cutefish::i18n::tr;
+namespace dbus = dot::base::dbus;
+using dot::i18n::tr;
 
 Backend::Backend(dbus::Connection* systemBus, dbus::Connection* sessionBus)
     : m_bus(systemBus)
@@ -158,5 +158,5 @@ void Backend::keepDisplayOn(bool on)
                 else
                     m_screenSaver->send("UnInhibit", *cookie);
             },
-            std::string("cutefish-installer"), std::string("Installing the system"));
+            std::string("dot-installer"), std::string("Installing the system"));
 }

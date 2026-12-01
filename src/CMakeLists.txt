@@ -19,11 +19,11 @@ add_library(installer-ui STATIC
 )
 target_include_directories(installer-ui PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_compile_definitions(installer-ui PRIVATE
-    INSTALLER_DATA_DIR="${CMAKE_INSTALL_FULL_DATADIR}/cutefish-installer")
-target_link_libraries(installer-ui PUBLIC installer-common Cutefish::Toolkit PRIVATE PkgConfig::InstallerIcu)
+    INSTALLER_DATA_DIR="${CMAKE_INSTALL_FULL_DATADIR}/dot-installer")
+target_link_libraries(installer-ui PUBLIC installer-common Dot::Toolkit PRIVATE PkgConfig::InstallerIcu)
 
-add_executable(cutefish-installer main.cpp)
-target_compile_definitions(cutefish-installer PRIVATE INSTALLER_VERSION="${PROJECT_VERSION}")
-target_link_libraries(cutefish-installer PRIVATE installer-ui)
+add_executable(dot-installer main.cpp)
+target_compile_definitions(dot-installer PRIVATE INSTALLER_VERSION="${PROJECT_VERSION}")
+target_link_libraries(dot-installer PRIVATE installer-ui)
 
-install(TARGETS cutefish-installer RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(TARGETS dot-installer RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})

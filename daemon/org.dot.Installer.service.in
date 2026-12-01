@@ -1,0 +1,5 @@
+[D-BUS Service]
+Name=org.dot.Installer
+Exec=@CMAKE_INSTALL_FULL_LIBEXECDIR@/dot-installer-service
+User=root
+SystemdService=dot-installer.service

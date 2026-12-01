@@ -13,7 +13,7 @@
 #include <string>
 #include <vector>
 
-namespace cutefish::ui {
+namespace dot::ui {
 class Icon;
 class ThemeIcon;
 }
@@ -44,33 +44,33 @@ std::vector<std::string> accountPictures();
 // The path of the one named, as Options::picture names it.
 std::string accountPicturePath(const std::string& name);
 
-cutefish::ui::Label* addLabel(cutefish::ui::View* parent, std::string text, double size = 0, int weight = 400);
+dot::ui::Label* addLabel(dot::ui::View* parent, std::string text, double size = 0, int weight = 400);
 
 // The fill of cards and fields on the window's second background.
-cutefish::ui::Color cardColor();
+dot::ui::Color cardColor();
 
 // An SVG drawn to fill the view, its shape kept.
-class Picture : public cutefish::ui::View
+class Picture : public dot::ui::View
 {
 public:
     explicit Picture(std::string path = {});
 
 protected:
-    void paint(cutefish::ui::Painter& painter) override;
+    void paint(dot::ui::Painter& painter) override;
 
 private:
     std::string m_path;
 };
 
 // A plate of cardColor() on the window, the rows of a list or a form on it.
-class Card : public cutefish::ui::View
+class Card : public dot::ui::View
 {
 public:
     // Lines between rows of this height, from the rows' text edge.
     void setRowSeparators(double rowHeight);
 
 protected:
-    void paint(cutefish::ui::Painter& painter) override;
+    void paint(dot::ui::Painter& painter) override;
 
 private:
     double m_rowHeight = 0;
@@ -79,7 +79,7 @@ private:
 // A row of a card to choose: an icon and a title over a detail, with a check
 // mark at its end on the one chosen. It reaches the card's edges, and a line
 // parts it from the row under it.
-class ChoiceRow : public cutefish::ui::View
+class ChoiceRow : public dot::ui::View
 {
 public:
     ChoiceRow();
@@ -91,7 +91,7 @@ public:
     bool isSelected() const { return m_selected; }
     void setSeparatorVisible(bool visible);
     // The card it lies on, whose corners its pressed background keeps to.
-    void setCard(const cutefish::ui::View* card);
+    void setCard(const dot::ui::View* card);
 
     // With a title alone, and with a detail under it.
     static constexpr double kHeight = 44;
@@ -103,26 +103,26 @@ public:
 
 protected:
     void layout() override;
-    void paint(cutefish::ui::Painter& painter) override;
+    void paint(dot::ui::Painter& painter) override;
     void enabledChanged() override;
-    void pointerPress(const cutefish::ui::PointerEvent& event) override;
-    void pointerRelease(const cutefish::ui::PointerEvent& event) override;
+    void pointerPress(const dot::ui::PointerEvent& event) override;
+    void pointerRelease(const dot::ui::PointerEvent& event) override;
 
 private:
     double textLeft() const;
 
-    cutefish::ui::ThemeIcon* m_icon;
-    cutefish::ui::Label* m_title;
-    cutefish::ui::Label* m_detail;
-    cutefish::ui::Icon* m_check;
-    const cutefish::ui::View* m_card = nullptr;
+    dot::ui::ThemeIcon* m_icon;
+    dot::ui::Label* m_title;
+    dot::ui::Label* m_detail;
+    dot::ui::Icon* m_check;
+    const dot::ui::View* m_card = nullptr;
     bool m_selected = false;
     bool m_separator = true;
     bool m_pressed = false;
 };
 
 // An account picture, cut to a circle. With onClicked it is a button.
-class AccountPicture : public cutefish::ui::View
+class AccountPicture : public dot::ui::View
 {
 public:
     explicit AccountPicture(const std::string& file = {});
@@ -137,26 +137,26 @@ public:
     std::function<void()> onClicked;
 
 protected:
-    void paint(cutefish::ui::Painter& painter) override;
+    void paint(dot::ui::Painter& painter) override;
     void hoverChanged() override;
-    void pointerPress(const cutefish::ui::PointerEvent& event) override;
-    void pointerRelease(const cutefish::ui::PointerEvent& event) override;
+    void pointerPress(const dot::ui::PointerEvent& event) override;
+    void pointerRelease(const dot::ui::PointerEvent& event) override;
 
 private:
     std::string m_file;
-    cutefish::ui::Image m_image;
+    dot::ui::Image m_image;
     bool m_selected = false;
     bool m_pressed = false;
 };
 
 // A row of the summary: a picture, a title and a line under it. Text too
 // long for one line wraps, and the row grows by its lines.
-class SummaryItem : public cutefish::ui::View
+class SummaryItem : public dot::ui::View
 {
 public:
     SummaryItem();
 
-    void setPicture(std::unique_ptr<cutefish::ui::View> picture);
+    void setPicture(std::unique_ptr<dot::ui::View> picture);
     void setText(std::string title, std::string detail);
     void setSeparatorVisible(bool visible);
     double heightForWidth(double width) const override;
@@ -167,20 +167,20 @@ public:
 
 protected:
     void layout() override;
-    void paint(cutefish::ui::Painter& painter) override;
+    void paint(dot::ui::Painter& painter) override;
 
 private:
     double textHeight(double width) const;
 
-    cutefish::ui::View* m_picture = nullptr;
-    cutefish::ui::Label* m_title;
-    cutefish::ui::Label* m_detail;
+    dot::ui::View* m_picture = nullptr;
+    dot::ui::Label* m_title;
+    dot::ui::Label* m_detail;
     bool m_separator = true;
 };
 
 // A line under a card that must not be missed: on a tint of red, a warning
 // sign before it. Not a warning, it is a plain centred line.
-class Callout : public cutefish::ui::View
+class Callout : public dot::ui::View
 {
 public:
     Callout();
@@ -190,17 +190,17 @@ public:
 
 protected:
     void layout() override;
-    void paint(cutefish::ui::Painter& painter) override;
+    void paint(dot::ui::Painter& painter) override;
 
 private:
-    cutefish::ui::Icon* m_sign;
-    cutefish::ui::Label* m_text;
+    dot::ui::Icon* m_sign;
+    dot::ui::Label* m_text;
     bool m_warning = true;
 };
 
 // A page of the installer: an icon, a title and a line under it, then the
 // page's content.
-class Page : public cutefish::ui::View
+class Page : public dot::ui::View
 {
 public:
     enum class Kind {
@@ -213,13 +213,13 @@ public:
 
     explicit Page(Kind kind = Kind::Task);
 
-    void setIcon(std::unique_ptr<cutefish::ui::View> icon, double width, double height);
+    void setIcon(std::unique_ptr<dot::ui::View> icon, double width, double height);
     void setThemeIcon(const std::string& name);
     void setTitle(std::string title);
     void setSubtitle(std::string subtitle);
 
     // Under the header, contentWidth() wide.
-    cutefish::ui::View* content() const { return m_content; }
+    dot::ui::View* content() const { return m_content; }
     virtual double contentWidth() const { return kContentWidth; }
     virtual double contentHeight() const { return 0; }
 
@@ -232,12 +232,12 @@ protected:
 
 private:
     Kind m_kind;
-    cutefish::ui::View* m_icon = nullptr;
+    dot::ui::View* m_icon = nullptr;
     double m_iconWidth = 0;
     double m_iconHeight = 0;
-    cutefish::ui::Label* m_title;
-    cutefish::ui::Label* m_subtitle;
-    cutefish::ui::View* m_content;
+    dot::ui::Label* m_title;
+    dot::ui::Label* m_subtitle;
+    dot::ui::View* m_content;
 };
 
 // "476.9 GB", in powers of ten as disks are sold; a line never breaks before

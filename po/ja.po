@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: cutefish-installer\n"
-"Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
+"Project-Id-Version: dot-installer\n"
+"Report-Msgid-Bugs-To: https://github.com/dot-linux\n"
 "POT-Creation-Date: 2026-11-14 10:00+0800\n"
 "PO-Revision-Date: 2026-11-13 17:29+0800\n"
 "Last-Translator: \n"
@@ -101,10 +101,10 @@ msgstr "ファイルシステムの一覧を取得できません。"
 msgid "The partitions cannot be read."
 msgstr "パーティションを読み込めません。"
 
-#: src/installerwindow.cpp data/cutefish-installer.desktop
-#: data/cutefish-installer-autostart.desktop
-msgid "Install Cutefish"
-msgstr "Cutefish をインストール"
+#: src/installerwindow.cpp data/dot-installer.desktop
+#: data/dot-installer-autostart.desktop
+msgid "Install Dot"
+msgstr "Dot をインストール"
 
 #: src/installerwindow.cpp
 msgid "Continue"
@@ -115,8 +115,8 @@ msgid "Back"
 msgstr "戻る"
 
 #: src/installerwindow.cpp
-msgid "Try Cutefish"
-msgstr "Cutefish を試す"
+msgid "Try Dot"
+msgstr "Dot を試す"
 
 #. TRANSLATORS: A button: choose the partitions by hand instead of erasing the disk.
 #: src/installerwindow.cpp
@@ -157,20 +157,20 @@ msgid "The installer and the installed system use this language."
 msgstr "インストーラとインストールされるシステムで、この言語を使用します。"
 
 #: src/pages.cpp
-msgid "Welcome to Cutefish"
-msgstr "Cutefish へようこそ"
+msgid "Welcome to Dot"
+msgstr "Dot へようこそ"
 
 #: src/pages.cpp
-msgid "Try Cutefish without changing your computer, or install it now."
-msgstr "コンピュータを変更せずに Cutefish を試すか、今すぐインストールできます。"
+msgid "Try Dot without changing your computer, or install it now."
+msgstr "コンピュータを変更せずに Dot を試すか、今すぐインストールできます。"
 
 #: src/pages.cpp
 msgid "Choose a Disk"
 msgstr "ディスクを選択"
 
 #: src/pages.cpp
-msgid "Cutefish uses the whole disk. Everything on it will be erased."
-msgstr "Cutefish はディスク全体を使用します。ディスク上のすべてのデータが消去されます。"
+msgid "Dot uses the whole disk. Everything on it will be erased."
+msgstr "Dot はディスク全体を使用します。ディスク上のすべてのデータが消去されます。"
 
 #. TRANSLATORS: Beside a disk; {size} is a size such as "12.0 GB".
 #: src/pages.cpp
@@ -289,8 +289,8 @@ msgid "Everything on {partitions} will be erased. This cannot be undone."
 msgstr "{partitions} 上のすべてのデータが消去されます。この操作は取り消せません。"
 
 #: src/pages.cpp
-msgid "Installing Cutefish"
-msgstr "Cutefish をインストール中"
+msgid "Installing Dot"
+msgstr "Dot をインストール中"
 
 #: src/pages.cpp
 msgid "Keep the computer on until the installation is complete."
@@ -317,12 +317,12 @@ msgid "Finishing…"
 msgstr "終了処理中…"
 
 #: src/pages.cpp
-msgid "Cutefish Is Installed"
-msgstr "Cutefish がインストールされました"
+msgid "Dot Is Installed"
+msgstr "Dot がインストールされました"
 
 #: src/pages.cpp
-msgid "Restart the computer and remove the installation medium to start using Cutefish."
-msgstr "Cutefish を使い始めるには、コンピュータを再起動して、インストールメディアを取り外してください。"
+msgid "Restart the computer and remove the installation medium to start using Dot."
+msgstr "Dot を使い始めるには、コンピュータを再起動して、インストールメディアを取り外してください。"
 
 #: src/pages.cpp
 msgid "The Installation Failed"
@@ -330,8 +330,8 @@ msgstr "インストールに失敗しました"
 
 #: src/pages.cpp
 #, python-brace-format
-msgid "Cutefish could not be installed. The details are in {path}."
-msgstr "Cutefish をインストールできませんでした。詳細は {path} にあります。"
+msgid "Dot could not be installed. The details are in {path}."
+msgstr "Dot をインストールできませんでした。詳細は {path} にあります。"
 
 #. TRANSLATORS: What a partition is used for: nothing.
 #: src/partitionpage.cpp
@@ -442,8 +442,8 @@ msgstr "新しいパーティションテーブルを作成しますか?"
 
 #: src/partitionpage.cpp
 #, python-brace-format
-msgid "Every partition on {disk} will be deleted when Cutefish is installed."
-msgstr "Cutefish のインストール時に、{disk} 上のすべてのパーティションが削除されます。"
+msgid "Every partition on {disk} will be deleted when Dot is installed."
+msgstr "Dot のインストール時に、{disk} 上のすべてのパーティションが削除されます。"
 
 #: src/partitionpage.cpp
 msgid "Add Partition"
@@ -453,10 +453,10 @@ msgstr "パーティションを追加"
 msgid "New Partition"
 msgstr "新規パーティション"
 
-#: data/cutefish-installer.desktop
-msgid "Install Cutefish on this computer"
-msgstr "このコンピュータに Cutefish をインストールします"
+#: data/dot-installer.desktop
+msgid "Install Dot on this computer"
+msgstr "このコンピュータに Dot をインストールします"
 
-#: data/cutefish-installer.desktop
+#: data/dot-installer.desktop
 msgid "Installer;Install;Setup;Disk;"
 msgstr "Installer;Install;Setup;Disk;インストーラ;インストール;セットアップ;ディスク;"

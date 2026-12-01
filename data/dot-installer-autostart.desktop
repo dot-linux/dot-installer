@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Install Dot
+Exec=dot-installer --autostart
+TryExec=dot-installer
+NoDisplay=true
+OnlyShowIn=Dot;

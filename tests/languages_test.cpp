@@ -87,7 +87,7 @@ TEST(Languages, sessionLanguage)
     std::filesystem::create_directories(directory);
     const std::string config = (directory / "services.conf").string();
 
-    EXPECT_EQ(sessionLanguage(config), cutefish::base::Locale::systemLanguage());
+    EXPECT_EQ(sessionLanguage(config), dot::base::Locale::systemLanguage());
     std::ofstream(config) << "[Language]\nlanguage=zh_Hant_TW\npreferredLanguages=zh_Hant_TW, en_US\n";
     EXPECT_EQ(sessionLanguage(config), "zh_Hant_TW");
     std::filesystem::remove_all(directory);

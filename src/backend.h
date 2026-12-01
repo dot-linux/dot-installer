@@ -27,8 +27,8 @@ struct DiskInfo
 class Backend
 {
 public:
-    explicit Backend(cutefish::base::dbus::Connection* systemBus,
-                     cutefish::base::dbus::Connection* sessionBus = nullptr);
+    explicit Backend(dot::base::dbus::Connection* systemBus,
+                     dot::base::dbus::Connection* sessionBus = nullptr);
     ~Backend();
 
     // The disks, or the error that kept them back.
@@ -50,18 +50,18 @@ private:
     void finish(bool success, const std::string& error);
     void keepDisplayOn(bool on);
 
-    cutefish::base::dbus::Connection* m_bus;
-    std::unique_ptr<cutefish::base::dbus::Proxy> m_proxy;
-    cutefish::base::dbus::PendingCall m_disksCall;
-    cutefish::base::dbus::PendingCall m_layoutCall;
-    cutefish::base::dbus::PendingCall m_fileSystemsCall;
-    cutefish::base::dbus::PendingCall m_installCall;
-    cutefish::base::dbus::Match m_progress;
-    cutefish::base::dbus::Match m_finished;
-    cutefish::base::dbus::NameWatch m_owner;
+    dot::base::dbus::Connection* m_bus;
+    std::unique_ptr<dot::base::dbus::Proxy> m_proxy;
+    dot::base::dbus::PendingCall m_disksCall;
+    dot::base::dbus::PendingCall m_layoutCall;
+    dot::base::dbus::PendingCall m_fileSystemsCall;
+    dot::base::dbus::PendingCall m_installCall;
+    dot::base::dbus::Match m_progress;
+    dot::base::dbus::Match m_finished;
+    dot::base::dbus::NameWatch m_owner;
     std::string m_ownerName;
-    std::unique_ptr<cutefish::base::dbus::Proxy> m_screenSaver;
-    cutefish::base::dbus::PendingCall m_screenSaverCall;
+    std::unique_ptr<dot::base::dbus::Proxy> m_screenSaver;
+    dot::base::dbus::PendingCall m_screenSaverCall;
     uint32_t m_screenSaverCookie = 0;
     bool m_running = false;
 };

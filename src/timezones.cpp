@@ -13,7 +13,7 @@
 #include <filesystem>
 #include <map>
 
-namespace strings = cutefish::base::strings;
+namespace strings = dot::base::strings;
 
 static std::string offsetText(const std::string& id)
 {
@@ -38,7 +38,7 @@ static std::string cityOf(const std::string& id)
 std::vector<TimeZone> loadTimeZones(const std::string& zoneinfo)
 {
     std::map<std::string, std::string> countries;
-    for (const std::string& line : strings::split(cutefish::base::file::read(zoneinfo + "/iso3166.tab").value_or(""), '\n')) {
+    for (const std::string& line : strings::split(dot::base::file::read(zoneinfo + "/iso3166.tab").value_or(""), '\n')) {
         if (line.empty() || line.front() == '#')
             continue;
         const std::vector<std::string> fields = strings::split(line, '\t');
@@ -47,13 +47,13 @@ std::vector<TimeZone> loadTimeZones(const std::string& zoneinfo)
     }
 
     std::vector<TimeZone> zones;
-    for (const std::string& line : strings::split(cutefish::base::file::read(zoneinfo + "/zone.tab").value_or(""), '\n')) {
+    for (const std::string& line : strings::split(dot::base::file::read(zoneinfo + "/zone.tab").value_or(""), '\n')) {
         if (line.empty() || line.front() == '#')
             continue;
         const std::vector<std::string> fields = strings::split(line, '\t');
         if (fields.size() < 3)
             continue;
-        std::string country = cutefish::base::Locale::territoryName(fields[0]);
+        std::string country = dot::base::Locale::territoryName(fields[0]);
         if (country.empty())
             country = countries[fields[0]];
         zones.push_back({fields[2], cityOf(fields[2]), country, offsetText(fields[2])});

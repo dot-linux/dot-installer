@@ -5,4 +5,4 @@ add_library(installer-common STATIC
     partitioning.h
 )
 target_include_directories(installer-common PUBLIC ${PROJECT_SOURCE_DIR})
-target_link_libraries(installer-common PUBLIC Cutefish::ToolkitBase)
+target_link_libraries(installer-common PUBLIC Dot::ToolkitBase)

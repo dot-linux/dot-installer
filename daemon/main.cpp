@@ -10,8 +10,8 @@
 
 int main(int argc, char *argv[])
 {
-    cutefish::base::CommandLineParser parser;
-    parser.setApplicationDescription("Installs the live system on a disk, for cutefish-installer.");
+    dot::base::CommandLineParser parser;
+    parser.setApplicationDescription("Installs the live system on a disk, for dot-installer.");
     parser.addHelpOption();
     parser.addOption({"squashfs", "The live system image.", "file"});
     parser.addOption({"medium", "The live medium, with the boot loader packages.", "directory"});
@@ -19,8 +19,8 @@ int main(int argc, char *argv[])
     parser.addOption({"no-nvram", "Leave the firmware's boot entries alone."});
     parser.process(argc, argv);
 
-    cutefish::base::EventLoop loop;
-    static const cutefish::base::LogCategory log("cutefish.installer");
+    dot::base::EventLoop loop;
+    static const dot::base::LogCategory log("dot.installer");
 
     InstallerService::Settings settings;
     if (parser.isSet("squashfs"))
@@ -32,9 +32,9 @@ int main(int argc, char *argv[])
 
     InstallerService service(std::move(settings));
 
-    cutefish::base::dbus::Connection *bus = cutefish::base::dbus::Connection::system(&loop);
+    dot::base::dbus::Connection *bus = dot::base::dbus::Connection::system(&loop);
     if (!bus || !service.exportTo(bus) || !bus->requestName(installer::kService)) {
-        CF_WARNING(log) << "cutefish-installer-service: cannot register on the system bus";
+        CF_WARNING(log) << "dot-installer-service: cannot register on the system bus";
         return 1;
     }
 

@@ -8,8 +8,8 @@
 
 #include <sys/stat.h>
 
-namespace dbus = cutefish::base::dbus;
-namespace strings = cutefish::base::strings;
+namespace dbus = dot::base::dbus;
+namespace strings = dot::base::strings;
 
 namespace installer {
 
@@ -109,7 +109,7 @@ bool isValidPictureName(std::string_view name)
 
 bool isValidLocale(const std::string& locale, const std::string& supported)
 {
-    const std::optional<std::string> list = cutefish::base::file::read(supported);
+    const std::optional<std::string> list = dot::base::file::read(supported);
     for (const std::string& line : strings::split(list.value_or(""), '\n')) {
         if (strings::splitWhitespace(line) == std::vector<std::string> {locale, "UTF-8"})
             return true;

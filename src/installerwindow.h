@@ -11,7 +11,7 @@
 
 #include <memory>
 
-namespace cutefish::ui {
+namespace dot::ui {
 class Animation;
 }
 
@@ -46,7 +46,7 @@ public:
     explicit InstallerWindow(Backend& backend);
     ~InstallerWindow();
 
-    cutefish::ui::Window& window() { return m_window; }
+    dot::ui::Window& window() { return m_window; }
     void activate();
 
     // Straight to the step, without the transition.
@@ -85,7 +85,7 @@ private:
     void restart();
 
     Backend& m_backend;
-    cutefish::ui::Window m_window;
+    dot::ui::Window m_window;
     Root* m_root = nullptr;
     LanguagePage* m_language = nullptr;
     WelcomePage* m_welcome = nullptr;
@@ -99,9 +99,9 @@ private:
     Step m_step = Step::Language;
     // The partitions are chosen by hand instead of erasing the disk.
     bool m_manual = false;
-    std::unique_ptr<cutefish::ui::Animation> m_transition;
+    std::unique_ptr<dot::ui::Animation> m_transition;
     Page* m_leaving = nullptr;
     bool m_succeeded = false;
     std::string m_error;
-    cutefish::base::Subscription m_languageChanged;
+    dot::base::Subscription m_languageChanged;
 };

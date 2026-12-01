@@ -3,10 +3,10 @@
  "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
 <policyconfig>
-  <vendor>Cutefish</vendor>
-  <vendor_url>https://github.com/cutefishos/cutefish-installer</vendor_url>
+  <vendor>Dot</vendor>
+  <vendor_url>https://github.com/dot-linux/dot-installer</vendor_url>
 
-  <action id="org.cutefish.installer.install">
+  <action id="org.dot.installer.install">
     <description>Install the system</description>
     <message>Authentication is required to install the system</message>
     <defaults>

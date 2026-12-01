@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: cutefish-installer\n"
-"Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
+"Project-Id-Version: dot-installer\n"
+"Report-Msgid-Bugs-To: https://github.com/dot-linux\n"
 "POT-Creation-Date: 2026-11-14 10:00+0800\n"
 "PO-Revision-Date: 2026-11-14 10:00+0800\n"
 "Last-Translator: \n"
@@ -101,10 +101,10 @@ msgstr "Souborové systémy nelze vypsat."
 msgid "The partitions cannot be read."
 msgstr "Oddíly nelze načíst."
 
-#: src/installerwindow.cpp data/cutefish-installer.desktop
-#: data/cutefish-installer-autostart.desktop
-msgid "Install Cutefish"
-msgstr "Instalovat Cutefish"
+#: src/installerwindow.cpp data/dot-installer.desktop
+#: data/dot-installer-autostart.desktop
+msgid "Install Dot"
+msgstr "Instalovat Dot"
 
 #: src/installerwindow.cpp
 msgid "Continue"
@@ -115,8 +115,8 @@ msgid "Back"
 msgstr "Zpět"
 
 #: src/installerwindow.cpp
-msgid "Try Cutefish"
-msgstr "Vyzkoušet Cutefish"
+msgid "Try Dot"
+msgstr "Vyzkoušet Dot"
 
 #. TRANSLATORS: A button: choose the partitions by hand instead of erasing the disk.
 #: src/installerwindow.cpp
@@ -157,20 +157,20 @@ msgid "The installer and the installed system use this language."
 msgstr "Tento jazyk bude používat instalátor i nainstalovaný systém."
 
 #: src/pages.cpp
-msgid "Welcome to Cutefish"
-msgstr "Vítá vás Cutefish"
+msgid "Welcome to Dot"
+msgstr "Vítá vás Dot"
 
 #: src/pages.cpp
-msgid "Try Cutefish without changing your computer, or install it now."
-msgstr "Vyzkoušejte Cutefish bez změn v počítači, nebo ho nainstalujte hned."
+msgid "Try Dot without changing your computer, or install it now."
+msgstr "Vyzkoušejte Dot bez změn v počítači, nebo ho nainstalujte hned."
 
 #: src/pages.cpp
 msgid "Choose a Disk"
 msgstr "Zvolte disk"
 
 #: src/pages.cpp
-msgid "Cutefish uses the whole disk. Everything on it will be erased."
-msgstr "Cutefish použije celý disk. Vše na něm bude smazáno."
+msgid "Dot uses the whole disk. Everything on it will be erased."
+msgstr "Dot použije celý disk. Vše na něm bude smazáno."
 
 #. TRANSLATORS: Beside a disk; {size} is a size such as "12.0 GB".
 #: src/pages.cpp
@@ -289,8 +289,8 @@ msgid "Everything on {partitions} will be erased. This cannot be undone."
 msgstr "Vše na {partitions} bude smazáno. Tuto akci nelze vrátit."
 
 #: src/pages.cpp
-msgid "Installing Cutefish"
-msgstr "Instalace Cutefish"
+msgid "Installing Dot"
+msgstr "Instalace Dot"
 
 #: src/pages.cpp
 msgid "Keep the computer on until the installation is complete."
@@ -317,12 +317,12 @@ msgid "Finishing…"
 msgstr "Dokončování…"
 
 #: src/pages.cpp
-msgid "Cutefish Is Installed"
-msgstr "Cutefish je nainstalován"
+msgid "Dot Is Installed"
+msgstr "Dot je nainstalován"
 
 #: src/pages.cpp
-msgid "Restart the computer and remove the installation medium to start using Cutefish."
-msgstr "Restartujte počítač a vyjměte instalační médium, abyste mohli začít používat Cutefish."
+msgid "Restart the computer and remove the installation medium to start using Dot."
+msgstr "Restartujte počítač a vyjměte instalační médium, abyste mohli začít používat Dot."
 
 #: src/pages.cpp
 msgid "The Installation Failed"
@@ -330,8 +330,8 @@ msgstr "Instalace selhala"
 
 #: src/pages.cpp
 #, python-brace-format
-msgid "Cutefish could not be installed. The details are in {path}."
-msgstr "Cutefish nelze nainstalovat. Podrobnosti najdete v {path}."
+msgid "Dot could not be installed. The details are in {path}."
+msgstr "Dot nelze nainstalovat. Podrobnosti najdete v {path}."
 
 #. TRANSLATORS: What a partition is used for: nothing.
 #: src/partitionpage.cpp
@@ -442,8 +442,8 @@ msgstr "Vytvořit novou tabulku oddílů?"
 
 #: src/partitionpage.cpp
 #, python-brace-format
-msgid "Every partition on {disk} will be deleted when Cutefish is installed."
-msgstr "Při instalaci Cutefish budou všechny oddíly na disku {disk} odstraněny."
+msgid "Every partition on {disk} will be deleted when Dot is installed."
+msgstr "Při instalaci Dot budou všechny oddíly na disku {disk} odstraněny."
 
 #: src/partitionpage.cpp
 msgid "Add Partition"
@@ -453,10 +453,10 @@ msgstr "Přidat oddíl"
 msgid "New Partition"
 msgstr "Nový oddíl"
 
-#: data/cutefish-installer.desktop
-msgid "Install Cutefish on this computer"
-msgstr "Nainstalovat Cutefish do tohoto počítače"
+#: data/dot-installer.desktop
+msgid "Install Dot on this computer"
+msgstr "Nainstalovat Dot do tohoto počítače"
 
-#: data/cutefish-installer.desktop
+#: data/dot-installer.desktop
 msgid "Installer;Install;Setup;Disk;"
 msgstr "Instalátor;Instalace;Nastavení;Disk;Installer;Install;Setup;"

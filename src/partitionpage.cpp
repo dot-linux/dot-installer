@@ -19,10 +19,10 @@
 #include <cmath>
 #include <cstdio>
 
-using namespace cutefish::ui;
-using cutefish::i18n::format;
-using cutefish::i18n::tr;
-namespace strings = cutefish::base::strings;
+using namespace dot::ui;
+using dot::i18n::format;
+using dot::i18n::tr;
+namespace strings = dot::base::strings;
 
 static constexpr double kPartitionContentWidth = 720;
 static constexpr double kBarHeight = 24;
@@ -565,19 +565,19 @@ void PartitionPage::setPlanForCapture(installer::PartitionPlan plan)
     changed();
 }
 
-cutefish::ui::Window* PartitionPage::openAddDialogForCapture()
+dot::ui::Window* PartitionPage::openAddDialogForCapture()
 {
     addPartition();
     return m_dialog->window();
 }
 
-cutefish::ui::Window* PartitionPage::openEditDialogForCapture()
+dot::ui::Window* PartitionPage::openEditDialogForCapture()
 {
     editPartition();
     return m_dialog->window();
 }
 
-cutefish::ui::Window* PartitionPage::openNewTableDialogForCapture()
+dot::ui::Window* PartitionPage::openNewTableDialogForCapture()
 {
     newTable();
     return m_confirm->window();
@@ -645,7 +645,7 @@ void PartitionPage::newTable()
 {
     m_confirm = std::make_unique<ConfirmDialog>(
             m_window, tr("Create a new partition table?"),
-            format(tr("Every partition on {disk} will be deleted when Cutefish is installed."),
+            format(tr("Every partition on {disk} will be deleted when Dot is installed."),
                    {{"disk", m_plan.layout().disk}}));
     m_confirm->setConfirmText(tr("New Partition Table"));
     m_confirm->setDestructive(true);

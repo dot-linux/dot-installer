@@ -74,8 +74,8 @@ TEST(Plan, accountsServiceUser)
 
 TEST(Plan, installedPackages)
 {
-    const std::string output = "ii  live-boot\nun  live-tools\nii  cutefish-installer:amd64\nrc  calamares\n";
-    EXPECT_EQ(plan::installedPackages(output), (std::vector<std::string> {"live-boot", "cutefish-installer"}));
+    const std::string output = "ii  live-boot\nun  live-tools\nii  dot-installer:amd64\nrc  calamares\n";
+    EXPECT_EQ(plan::installedPackages(output), (std::vector<std::string> {"live-boot", "dot-installer"}));
 }
 
 TEST(Plan, unsquashfsProgress)
@@ -115,7 +115,7 @@ TEST(Plan, localeGen)
 
 TEST(Plan, writeLanguage)
 {
-    namespace file = cutefish::base::file;
+    namespace file = dot::base::file;
     const std::filesystem::path root = std::filesystem::temp_directory_path()
             / ("installer-root-" + std::to_string(::getpid()));
     std::filesystem::create_directories(root / "etc/default");

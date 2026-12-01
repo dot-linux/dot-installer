@@ -13,15 +13,15 @@
 #include <filesystem>
 #include <memory>
 
-using namespace cutefish;
+using namespace dot;
 
-static const char* const kService = "org.cutefish.InstallerWindow";
+static const char* const kService = "org.dot.InstallerWindow";
 static const char* const kPath = "/InstallerWindow";
 
 int main(int argc, char** argv)
 {
     base::CommandLineParser parser;
-    parser.setApplicationDescription("Installs Cutefish from the live system.");
+    parser.setApplicationDescription("Installs Dot from the live system.");
     parser.setApplicationVersion(INSTALLER_VERSION);
     parser.addHelpOption();
     parser.addVersionOption();
@@ -31,8 +31,8 @@ int main(int argc, char** argv)
         return 0;
 
     ui::Application app(argc, argv);
-    app.setApplicationId("cutefish-installer");
-    i18n::setDomain("cutefish-installer");
+    app.setApplicationId("dot-installer");
+    i18n::setDomain("dot-installer");
 
     base::dbus::Connection* bus = app.sessionBus();
     if (bus && !bus->requestName(kService)) {

@@ -8,9 +8,9 @@
 #include <string>
 #include <utility>
 
-namespace dbus = cutefish::base::dbus;
+namespace dbus = dot::base::dbus;
 
-static const cutefish::base::LogCategory kLog("cutefish.installer");
+static const dot::base::LogCategory kLog("dot.installer");
 
 // idle holds off the power service's idle suspend, sleep refuses its Suspend
 // calls, and handle-lid-switch keeps logind's own lid action from sleeping.
@@ -32,14 +32,14 @@ void KeepAwake::hold()
                 dbus::PendingCall done = std::move(m_inhibiting);
                 const auto inhibitor = reply.value<dbus::UnixFd>();
                 if (!inhibitor) {
-                    CF_WARNING(kLog) << "cutefish-installer: cannot keep the machine awake:"
+                    CF_WARNING(kLog) << "dot-installer: cannot keep the machine awake:"
                                      << reply.error().message;
                     return;
                 }
                 if (m_wanted)
                     m_inhibitor = *inhibitor;
             },
-            std::string(kWhat), std::string("Cutefish Installer"), std::string("Installing the system"),
+            std::string(kWhat), std::string("Dot Installer"), std::string("Installing the system"),
             std::string("block"));
 }
 

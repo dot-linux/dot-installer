@@ -14,7 +14,7 @@
 #include <cstdio>
 #include <filesystem>
 
-using namespace cutefish::ui;
+using namespace dot::ui;
 
 // From the top of the window to a page's icon.
 static constexpr double kTopMargin = kWindowMargin;
@@ -35,7 +35,7 @@ static constexpr double kCalloutSign = 16;
 static constexpr double kCalloutSignGap = 10;
 // How far the cards' fill stands off the window's, of the theme's own step.
 static constexpr double kCardTint = 0.6;
-static constexpr char kAccountPictures[] = "/usr/share/cutefish/avatars";
+static constexpr char kAccountPictures[] = "/usr/share/dot/avatars";
 static constexpr char kWarningSign[] =
         "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"64\" height=\"64\" viewBox=\"0 0 24 24\">"
         "<path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M10.27 3.9a2 2 0 0 1 3.46 0l8 13.9A2 2 0 0 1 20 20.8H4"

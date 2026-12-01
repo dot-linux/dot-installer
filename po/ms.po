@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: cutefish-installer\n"
-"Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
+"Project-Id-Version: dot-installer\n"
+"Report-Msgid-Bugs-To: https://github.com/dot-linux\n"
 "POT-Creation-Date: 2026-11-14 10:00+0800\n"
 "PO-Revision-Date: 2026-11-14 10:00+0800\n"
 "Last-Translator: \n"
@@ -101,10 +101,10 @@ msgstr "Sistem fail tidak dapat disenaraikan."
 msgid "The partitions cannot be read."
 msgstr "Partisyen tidak dapat dibaca."
 
-#: src/installerwindow.cpp data/cutefish-installer.desktop
-#: data/cutefish-installer-autostart.desktop
-msgid "Install Cutefish"
-msgstr "Pasang Cutefish"
+#: src/installerwindow.cpp data/dot-installer.desktop
+#: data/dot-installer-autostart.desktop
+msgid "Install Dot"
+msgstr "Pasang Dot"
 
 #: src/installerwindow.cpp
 msgid "Continue"
@@ -115,8 +115,8 @@ msgid "Back"
 msgstr "Kembali"
 
 #: src/installerwindow.cpp
-msgid "Try Cutefish"
-msgstr "Cuba Cutefish"
+msgid "Try Dot"
+msgstr "Cuba Dot"
 
 #. TRANSLATORS: A button: choose the partitions by hand instead of erasing the disk.
 #: src/installerwindow.cpp
@@ -157,20 +157,20 @@ msgid "The installer and the installed system use this language."
 msgstr "Pemasang dan sistem yang dipasang menggunakan bahasa ini."
 
 #: src/pages.cpp
-msgid "Welcome to Cutefish"
-msgstr "Selamat Datang ke Cutefish"
+msgid "Welcome to Dot"
+msgstr "Selamat Datang ke Dot"
 
 #: src/pages.cpp
-msgid "Try Cutefish without changing your computer, or install it now."
-msgstr "Cuba Cutefish tanpa mengubah komputer anda, atau pasangkannya sekarang."
+msgid "Try Dot without changing your computer, or install it now."
+msgstr "Cuba Dot tanpa mengubah komputer anda, atau pasangkannya sekarang."
 
 #: src/pages.cpp
 msgid "Choose a Disk"
 msgstr "Pilih Cakera"
 
 #: src/pages.cpp
-msgid "Cutefish uses the whole disk. Everything on it will be erased."
-msgstr "Cutefish menggunakan seluruh cakera. Semua kandungannya akan dipadam."
+msgid "Dot uses the whole disk. Everything on it will be erased."
+msgstr "Dot menggunakan seluruh cakera. Semua kandungannya akan dipadam."
 
 #. TRANSLATORS: Beside a disk; {size} is a size such as "12.0 GB".
 #: src/pages.cpp
@@ -289,8 +289,8 @@ msgid "Everything on {partitions} will be erased. This cannot be undone."
 msgstr "Semua kandungan pada {partitions} akan dipadam. Tindakan ini tidak boleh dibuat asal."
 
 #: src/pages.cpp
-msgid "Installing Cutefish"
-msgstr "Memasang Cutefish"
+msgid "Installing Dot"
+msgstr "Memasang Dot"
 
 #: src/pages.cpp
 msgid "Keep the computer on until the installation is complete."
@@ -317,12 +317,12 @@ msgid "Finishing…"
 msgstr "Menyelesaikan…"
 
 #: src/pages.cpp
-msgid "Cutefish Is Installed"
-msgstr "Cutefish Telah Dipasang"
+msgid "Dot Is Installed"
+msgstr "Dot Telah Dipasang"
 
 #: src/pages.cpp
-msgid "Restart the computer and remove the installation medium to start using Cutefish."
-msgstr "Mulakan semula komputer dan keluarkan media pemasangan untuk mula menggunakan Cutefish."
+msgid "Restart the computer and remove the installation medium to start using Dot."
+msgstr "Mulakan semula komputer dan keluarkan media pemasangan untuk mula menggunakan Dot."
 
 #: src/pages.cpp
 msgid "The Installation Failed"
@@ -330,8 +330,8 @@ msgstr "Pemasangan Gagal"
 
 #: src/pages.cpp
 #, python-brace-format
-msgid "Cutefish could not be installed. The details are in {path}."
-msgstr "Cutefish tidak dapat dipasang. Butirannya ada dalam {path}."
+msgid "Dot could not be installed. The details are in {path}."
+msgstr "Dot tidak dapat dipasang. Butirannya ada dalam {path}."
 
 #. TRANSLATORS: What a partition is used for: nothing.
 #: src/partitionpage.cpp
@@ -442,8 +442,8 @@ msgstr "Cipta jadual partisyen baharu?"
 
 #: src/partitionpage.cpp
 #, python-brace-format
-msgid "Every partition on {disk} will be deleted when Cutefish is installed."
-msgstr "Setiap partisyen pada {disk} akan dipadam apabila Cutefish dipasang."
+msgid "Every partition on {disk} will be deleted when Dot is installed."
+msgstr "Setiap partisyen pada {disk} akan dipadam apabila Dot dipasang."
 
 #: src/partitionpage.cpp
 msgid "Add Partition"
@@ -453,10 +453,10 @@ msgstr "Tambah Partisyen"
 msgid "New Partition"
 msgstr "Partisyen Baharu"
 
-#: data/cutefish-installer.desktop
-msgid "Install Cutefish on this computer"
-msgstr "Pasang Cutefish pada komputer ini"
+#: data/dot-installer.desktop
+msgid "Install Dot on this computer"
+msgstr "Pasang Dot pada komputer ini"
 
-#: data/cutefish-installer.desktop
+#: data/dot-installer.desktop
 msgid "Installer;Install;Setup;Disk;"
 msgstr "Pemasang;Pasang;Persediaan;Cakera;Installer;Install;"

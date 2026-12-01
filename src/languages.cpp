@@ -39,7 +39,7 @@ const std::vector<InstallerLanguage>& installerLanguages()
                 {"zh_Hans_CN", "zh_CN.UTF-8", "zh_Hans"},
                 {"zh_Hant_TW", "zh_TW.UTF-8", "zh_Hant"},
         };
-        using cutefish::base::Locale;
+        using dot::base::Locale;
         std::vector<InstallerLanguage> list;
         for (const auto& language : kLanguages) {
             list.push_back({language.code, language.locale,
@@ -77,12 +77,12 @@ size_t installerLanguageFor(std::string_view code)
 
 std::string sessionLanguage(const std::string& servicesConfig)
 {
-    const cutefish::base::Settings settings(servicesConfig);
+    const dot::base::Settings settings(servicesConfig);
     const std::string code = settings.stringValue("Language/language");
-    return code.empty() ? cutefish::base::Locale::systemLanguage() : code;
+    return code.empty() ? dot::base::Locale::systemLanguage() : code;
 }
 
 std::string sessionLanguage()
 {
-    return sessionLanguage(cutefish::base::paths::cutefishConfig("services"));
+    return sessionLanguage(dot::base::paths::dotConfig("services"));
 }

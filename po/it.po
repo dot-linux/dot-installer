@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: cutefish-installer\n"
-"Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
+"Project-Id-Version: dot-installer\n"
+"Report-Msgid-Bugs-To: https://github.com/dot-linux\n"
 "POT-Creation-Date: 2026-11-14 10:00+0800\n"
 "PO-Revision-Date: 2026-11-13 17:29+0800\n"
 "Last-Translator: \n"
@@ -101,10 +101,10 @@ msgstr "Impossibile elencare i file system."
 msgid "The partitions cannot be read."
 msgstr "Impossibile leggere le partizioni."
 
-#: src/installerwindow.cpp data/cutefish-installer.desktop
-#: data/cutefish-installer-autostart.desktop
-msgid "Install Cutefish"
-msgstr "Installa Cutefish"
+#: src/installerwindow.cpp data/dot-installer.desktop
+#: data/dot-installer-autostart.desktop
+msgid "Install Dot"
+msgstr "Installa Dot"
 
 #: src/installerwindow.cpp
 msgid "Continue"
@@ -115,8 +115,8 @@ msgid "Back"
 msgstr "Indietro"
 
 #: src/installerwindow.cpp
-msgid "Try Cutefish"
-msgstr "Prova Cutefish"
+msgid "Try Dot"
+msgstr "Prova Dot"
 
 #. TRANSLATORS: A button: choose the partitions by hand instead of erasing the disk.
 #: src/installerwindow.cpp
@@ -157,20 +157,20 @@ msgid "The installer and the installed system use this language."
 msgstr "Il programma di installazione e il sistema installato useranno questa lingua."
 
 #: src/pages.cpp
-msgid "Welcome to Cutefish"
-msgstr "Ti diamo il benvenuto in Cutefish"
+msgid "Welcome to Dot"
+msgstr "Ti diamo il benvenuto in Dot"
 
 #: src/pages.cpp
-msgid "Try Cutefish without changing your computer, or install it now."
-msgstr "Prova Cutefish senza modificare il computer, oppure installalo subito."
+msgid "Try Dot without changing your computer, or install it now."
+msgstr "Prova Dot senza modificare il computer, oppure installalo subito."
 
 #: src/pages.cpp
 msgid "Choose a Disk"
 msgstr "Scegli un disco"
 
 #: src/pages.cpp
-msgid "Cutefish uses the whole disk. Everything on it will be erased."
-msgstr "Cutefish usa l’intero disco. Tutto il suo contenuto verrà cancellato."
+msgid "Dot uses the whole disk. Everything on it will be erased."
+msgstr "Dot usa l’intero disco. Tutto il suo contenuto verrà cancellato."
 
 #. TRANSLATORS: Beside a disk; {size} is a size such as "12.0 GB".
 #: src/pages.cpp
@@ -289,8 +289,8 @@ msgid "Everything on {partitions} will be erased. This cannot be undone."
 msgstr "Tutto il contenuto di {partitions} verrà cancellato. L’operazione non può essere annullata."
 
 #: src/pages.cpp
-msgid "Installing Cutefish"
-msgstr "Installazione di Cutefish"
+msgid "Installing Dot"
+msgstr "Installazione di Dot"
 
 #: src/pages.cpp
 msgid "Keep the computer on until the installation is complete."
@@ -317,12 +317,12 @@ msgid "Finishing…"
 msgstr "Completamento…"
 
 #: src/pages.cpp
-msgid "Cutefish Is Installed"
-msgstr "Cutefish è installato"
+msgid "Dot Is Installed"
+msgstr "Dot è installato"
 
 #: src/pages.cpp
-msgid "Restart the computer and remove the installation medium to start using Cutefish."
-msgstr "Riavvia il computer e rimuovi il supporto di installazione per iniziare a usare Cutefish."
+msgid "Restart the computer and remove the installation medium to start using Dot."
+msgstr "Riavvia il computer e rimuovi il supporto di installazione per iniziare a usare Dot."
 
 #: src/pages.cpp
 msgid "The Installation Failed"
@@ -330,8 +330,8 @@ msgstr "Installazione non riuscita"
 
 #: src/pages.cpp
 #, python-brace-format
-msgid "Cutefish could not be installed. The details are in {path}."
-msgstr "Impossibile installare Cutefish. I dettagli si trovano in {path}."
+msgid "Dot could not be installed. The details are in {path}."
+msgstr "Impossibile installare Dot. I dettagli si trovano in {path}."
 
 #. TRANSLATORS: What a partition is used for: nothing.
 #: src/partitionpage.cpp
@@ -442,8 +442,8 @@ msgstr "Creare una nuova tabella delle partizioni?"
 
 #: src/partitionpage.cpp
 #, python-brace-format
-msgid "Every partition on {disk} will be deleted when Cutefish is installed."
-msgstr "Tutte le partizioni di {disk} verranno eliminate durante l’installazione di Cutefish."
+msgid "Every partition on {disk} will be deleted when Dot is installed."
+msgstr "Tutte le partizioni di {disk} verranno eliminate durante l’installazione di Dot."
 
 #: src/partitionpage.cpp
 msgid "Add Partition"
@@ -453,10 +453,10 @@ msgstr "Aggiungi partizione"
 msgid "New Partition"
 msgstr "Nuova partizione"
 
-#: data/cutefish-installer.desktop
-msgid "Install Cutefish on this computer"
-msgstr "Installa Cutefish su questo computer"
+#: data/dot-installer.desktop
+msgid "Install Dot on this computer"
+msgstr "Installa Dot su questo computer"
 
-#: data/cutefish-installer.desktop
+#: data/dot-installer.desktop
 msgid "Installer;Install;Setup;Disk;"
 msgstr "Installazione;Installa;Programma di installazione;Configurazione;Disco;Installer;"

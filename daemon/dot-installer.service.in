@@ -1,0 +1,8 @@
+[Unit]
+Description=Dot installer
+ConditionPathExists=/run/live/medium
+
+[Service]
+Type=dbus
+BusName=org.dot.Installer
+ExecStart=@CMAKE_INSTALL_FULL_LIBEXECDIR@/dot-installer-service
