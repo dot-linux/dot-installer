@@ -103,7 +103,7 @@ Picture::Picture(std::string path)
 void Picture::paint(Painter& painter)
 {
     if (!m_path.empty())
-        painter.drawSvg(m_path, localRect());
+        painter.drawSvg(m_path, localRect(), Theme::current().text);
 }
 
 void Card::setRowSeparators(double rowHeight)
