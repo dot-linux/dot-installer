@@ -91,6 +91,7 @@ TEST(InstallerWindow, languages)
 
     // The button at the left of the disk page leads to the partitions, and
     // the way back from the account returns there.
+    window.setManualPartitioning(true);
     window.showStep(InstallerWindow::Step::Disk);
     window.window().grab();
     const ui::PointF other {kWindowMargin + 20, kWindowHeight - kWindowMargin - kButtonHeight / 2};

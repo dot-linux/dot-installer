@@ -42,9 +42,8 @@ public:
 private:
     void getLayout(dot::base::dbus::MethodCall& call);
     void install(dot::base::dbus::MethodCall& call);
-    // Empty when the options can be installed; the partitions to make go
-    // into `plan`.
-    std::string checkOptions(const installer::Options& options, installer::PartitionPlan* plan) const;
+    // Empty when the options can be installed.
+    std::string checkOptions(const installer::Options& options) const;
     void start(const installer::Options& options);
     void finished(const std::string& error);
 

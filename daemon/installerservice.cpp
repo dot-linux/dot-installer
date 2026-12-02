@@ -145,7 +145,7 @@ void InstallerService::install(dbus::MethodCall& call)
         call.replyError("org.dot.Installer.Error.Busy", "An installation is running");
         return;
     }
-    if (const std::string problem = checkOptions(*options, nullptr); !problem.empty()) {
+    if (const std::string problem = checkOptions(*options); !problem.empty()) {
         call.replyError("org.freedesktop.DBus.Error.InvalidArgs", problem);
         return;
     }
@@ -181,29 +181,20 @@ void InstallerService::install(dbus::MethodCall& call)
             std::chrono::minutes(5));
 }
 
-std::string InstallerService::checkOptions(const installer::Options& options, installer::PartitionPlan* planned) const
+std::string InstallerService::checkOptions(const installer::Options& options) const
 {
     const std::vector<Disk> disks = this->disks();
     const auto disk = std::find_if(disks.begin(), disks.end(),
                                    [&options](const Disk& disk) { return disk.path == options.disk; });
     if (disk == disks.end())
         return "Not a disk the system can be installed on: " + options.disk;
-    const bool erase = options.partitioning.empty();
-    if (erase && disk->size < installer::kMinimumDiskSize && m_settings.testDisks.empty())
+    // dot-install erases the whole disk and makes the layout of the system itself.
+    if (!options.partitioning.empty())
+        return "Installing on partitions of your own is not supported yet; the whole disk is erased";
+    if (disk->size < installer::kMinimumDiskSize && m_settings.testDisks.empty())
         return "The disk is too small";
-    std::optional<installer::DiskLayout> layout = readLayout(options.disk);
-    if (!layout)
+    if (!readLayout(options.disk))
         return "The disk cannot be read: " + options.disk;
-    const bool uefi = std::filesystem::exists("/sys/firmware/efi");
-    std::optional<installer::PartitionPlan> plan = erase
-            ? installer::PartitionPlan::eraseDisk(std::move(*layout), uefi)
-            : installer::PartitionPlan::fromMap(options.partitioning, std::move(*layout));
-    if (!plan)
-        return "The partitions on the disk changed; look at them again";
-    if (const std::string problem = plan->problem(uefi); !problem.empty())
-        return problem;
-    if (planned)
-        *planned = std::move(*plan);
     if (!installer::isValidUserName(options.userName) || isSystemAccount(options.userName))
         return "Not a user name that can be used: " + options.userName;
     if (options.password.empty() || options.password.find_first_of(":\n") != std::string::npos)
@@ -224,8 +215,7 @@ std::string InstallerService::checkOptions(const installer::Options& options, in
 void InstallerService::start(const installer::Options& options)
 {
     // Again now that it is authorized: the disk may have changed meanwhile.
-    installer::PartitionPlan plan;
-    if (const std::string problem = checkOptions(options, &plan); !problem.empty()) {
+    if (const std::string problem = checkOptions(options); !problem.empty()) {
         m_object->emitSignal("Finished", false, problem);
         return;
     }
@@ -236,8 +226,8 @@ void InstallerService::start(const installer::Options& options)
         m_thread.join();
 
     const dot::base::LoopHandle loop = dot::base::EventLoop::current()->handle();
-    m_thread = std::thread([this, loop, paths = m_settings.paths, options, plan = std::move(plan)] {
-        InstallJob job(paths, options, plan);
+    m_thread = std::thread([this, loop, paths = m_settings.paths, options] {
+        InstallJob job(paths, options);
         job.onProgress = [this, loop](const std::string& stage, double fraction) {
             loop.post([this, stage, fraction] { m_object->emitSignal("Progress", stage, fraction); });
         };

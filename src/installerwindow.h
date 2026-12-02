@@ -52,6 +52,9 @@ public:
     // Straight to the step, without the transition.
     void showStep(Step step);
     Step step() const { return m_step; }
+    // Offers "Partition Manually" on the disk page. Off: dot-install erases the whole
+    // disk and makes the layout of the system itself.
+    void setManualPartitioning(bool offered) { m_manualOffered = offered; }
 
     LanguagePage* languagePage() const { return m_language; }
     DiskPage* diskPage() const { return m_disk; }
@@ -99,6 +102,7 @@ private:
     Step m_step = Step::Language;
     // The partitions are chosen by hand instead of erasing the disk.
     bool m_manual = false;
+    bool m_manualOffered = false;
     std::unique_ptr<dot::ui::Animation> m_transition;
     Page* m_leaving = nullptr;
     bool m_succeeded = false;

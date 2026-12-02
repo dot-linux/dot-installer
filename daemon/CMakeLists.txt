@@ -9,8 +9,6 @@ add_library(installer-service STATIC
     keepawake.h
     layout.cpp
     layout.h
-    plan.cpp
-    plan.h
 )
 target_include_directories(installer-service PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(installer-service PUBLIC installer-common)

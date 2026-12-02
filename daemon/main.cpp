@@ -11,24 +11,22 @@
 int main(int argc, char *argv[])
 {
     dot::base::CommandLineParser parser;
-    parser.setApplicationDescription("Installs the live system on a disk, for dot-installer.");
+    parser.setApplicationDescription("Installs Dot on a disk with dot-install, for dot-installer.");
     parser.addHelpOption();
-    parser.addOption({"squashfs", "The live system image.", "file"});
-    parser.addOption({"medium", "The live medium, with the boot loader packages.", "directory"});
+    parser.addOption({"program", "The installer backend, dot-install.", "file"});
+    parser.addOption({"medium", "The live medium; the disk it is on is not offered.", "directory"});
     parser.addOption({"test-disk", "Offer only this disk, such as a loop device; for tests.", "device"});
-    parser.addOption({"no-nvram", "Leave the firmware's boot entries alone."});
     parser.process(argc, argv);
 
     dot::base::EventLoop loop;
     static const dot::base::LogCategory log("dot.installer");
 
     InstallerService::Settings settings;
-    if (parser.isSet("squashfs"))
-        settings.paths.squashfs = parser.value("squashfs");
+    if (parser.isSet("program"))
+        settings.paths.program = parser.value("program");
     if (parser.isSet("medium"))
         settings.paths.medium = parser.value("medium");
     settings.testDisks = parser.values("test-disk");
-    settings.paths.nvram = !parser.isSet("no-nvram");
 
     InstallerService service(std::move(settings));
 

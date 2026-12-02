@@ -303,7 +303,7 @@ void InstallerWindow::updateButtons()
         other->setText(tr("Try Dot"));
         break;
     case Step::Disk:
-        other->setVisible(true);
+        other->setVisible(m_manualOffered);
         // TRANSLATORS: A button: choose the partitions by hand instead of erasing the disk.
         other->setText(tr("Partition Manually"));
         other->setEnabled(m_disk->selectedDisk());
@@ -412,7 +412,7 @@ void InstallerWindow::otherClicked()
         Application::instance()->quit();
         break;
     case Step::Disk:
-        if (m_disk->selectedDisk()) {
+        if (m_manualOffered && m_disk->selectedDisk()) {
             m_manual = true;
             go(Step::Partition);
         }

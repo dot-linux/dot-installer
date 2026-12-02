@@ -1,0 +1,20 @@
+#!/usr/bin/bash
+# A stand-in for dot-install in the tests: checks its arguments and its input and
+# writes the records the real one writes.
+#   fake-dot-install --target DISK --yes --user NAME --password-stdin --hostname H --timezone Z [...]
+set -u
+case " $* " in *" --password-stdin "*) ;; *) echo "error	no --password-stdin"; exit 1 ;; esac
+read -r password
+if [[ $password != "s3cret" ]]; then echo "error	wrong password on standard input"; exit 1; fi
+if [[ $* == *s3cret* ]]; then echo "error	the password is on the command line"; exit 1; fi
+if [[ ${2:-} == "/dev/fail" ]]; then
+  printf 'phase\tpartitioning\nprogress\t3\n'
+  echo "something noisy on standard output"
+  echo "installing the packages failed" >&2
+  printf 'error\tinstalling the packages failed\n'
+  exit 1
+fi
+printf 'phase\tpartitioning\nprogress\t3\nphase\tformatting\nprogress\t8\n'
+printf 'phase\tinstalling the system\nprogress\t12\nprogress\t40\nprogress\t30\nprogress\t75\n'
+printf 'phase\tconfiguring\nprogress\t75\nphase\tinstalling the boot loader\nprogress\t85\n'
+printf 'phase\tfinishing\nprogress\t97\nphase\tdone\nprogress\t100\n'

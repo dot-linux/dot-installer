@@ -1,6 +1,6 @@
 [Unit]
 Description=Dot installer
-ConditionPathExists=/run/live/medium
+ConditionPathExists=/run/archiso/bootmnt
 
 [Service]
 Type=dbus

@@ -27,7 +27,7 @@ int main(int argc, char** argv)
     parser.addVersionOption();
     parser.addOption({"autostart", "Started with the session: only on a live system."});
     parser.process(argc, argv);
-    if (parser.isSet("autostart") && !std::filesystem::exists("/run/live/medium"))
+    if (parser.isSet("autostart") && !std::filesystem::exists("/run/archiso/bootmnt"))
         return 0;
 
     ui::Application app(argc, argv);
