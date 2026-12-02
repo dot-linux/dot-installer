@@ -10,6 +10,12 @@
 #include "ui/window.h"
 
 #include <memory>
+#include <string>
+#include <vector>
+
+namespace dot::base {
+class Process;
+}
 
 namespace dot::ui {
 class Animation;
@@ -55,6 +61,9 @@ public:
     // Offers "Partition Manually" on the disk page. Off: dot-install erases the whole
     // disk and makes the layout of the system itself.
     void setManualPartitioning(bool offered) { m_manualOffered = offered; }
+    // The program "Disk Utility" on the disk page starts; a test sets another.
+    void setDiskUtilityCommand(std::vector<std::string> command) { m_diskUtilityCommand = std::move(command); }
+    bool diskUtilityRunning() const { return m_diskUtility != nullptr; }
 
     LanguagePage* languagePage() const { return m_language; }
     DiskPage* diskPage() const { return m_disk; }
@@ -82,6 +91,7 @@ private:
     void languageChosen();
     void fillSummary();
     void loadDisks();
+    void openDiskUtility();
     void loadLayout();
     void install();
     void finished(bool success, const std::string& error);
@@ -103,6 +113,10 @@ private:
     // The partitions are chosen by hand instead of erasing the disk.
     bool m_manual = false;
     bool m_manualOffered = false;
+    // Disk Utility, opened from the disk page: the installer steps back while it
+    // runs and lists the disks again when it closes.
+    std::vector<std::string> m_diskUtilityCommand {"dot-disk-utility"};
+    std::unique_ptr<dot::base::Process> m_diskUtility;
     std::unique_ptr<dot::ui::Animation> m_transition;
     Page* m_leaving = nullptr;
     bool m_succeeded = false;

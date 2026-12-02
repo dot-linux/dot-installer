@@ -8,6 +8,8 @@
 #include "partitionpage.h"
 
 #include "base/i18n.h"
+#include "base/event_loop.h"
+#include "base/process.h"
 #include "base/logging.h"
 #include "ui/animation.h"
 #include "ui/application.h"
@@ -303,10 +305,16 @@ void InstallerWindow::updateButtons()
         other->setText(tr("Try Dot"));
         break;
     case Step::Disk:
-        other->setVisible(m_manualOffered);
-        // TRANSLATORS: A button: choose the partitions by hand instead of erasing the disk.
-        other->setText(tr("Partition Manually"));
-        other->setEnabled(m_disk->selectedDisk());
+        other->setVisible(true);
+        if (m_manualOffered) {
+            // TRANSLATORS: A button: choose the partitions by hand instead of erasing the disk.
+            other->setText(tr("Partition Manually"));
+            other->setEnabled(m_disk->selectedDisk());
+        } else {
+            // TRANSLATORS: A button on the disk page: opens the Disk Utility app, to look at or prepare the disks.
+            other->setText(tr("Disk Utility…"));
+            other->setEnabled(!m_diskUtility);
+        }
         primary->setEnabled(m_disk->selectedDisk());
         break;
     case Step::Partition:
@@ -412,7 +420,9 @@ void InstallerWindow::otherClicked()
         Application::instance()->quit();
         break;
     case Step::Disk:
-        if (m_manualOffered && m_disk->selectedDisk()) {
+        if (!m_manualOffered) {
+            openDiskUtility();
+        } else if (m_disk->selectedDisk()) {
             m_manual = true;
             go(Step::Partition);
         }
@@ -435,6 +445,35 @@ void InstallerWindow::loadDisks()
             m_disk->setDisks(std::move(disks), chosen);
         updateButtons();
     });
+}
+
+void InstallerWindow::openDiskUtility()
+{
+    if (m_diskUtility || m_diskUtilityCommand.empty())
+        return;
+    auto process = std::make_unique<dot::base::Process>();
+    process->onFinished = [this](int, bool) {
+        // Later: the process is still delivering this callback.
+        dot::base::EventLoop::current()->post([this] {
+            m_diskUtility.reset();
+            m_window.setAlwaysOnTop(true);
+            activate();
+            // The disks may have new partitions, or be gone.
+            if (m_step == Step::Disk)
+                loadDisks();
+            else
+                updateButtons();
+        });
+    };
+    const std::vector<std::string> arguments(m_diskUtilityCommand.begin() + 1, m_diskUtilityCommand.end());
+    if (!process->start(m_diskUtilityCommand.front(), arguments)) {
+        CF_WARNING(kLog) << "dot-installer: cannot start" << m_diskUtilityCommand.front();
+        return;
+    }
+    m_diskUtility = std::move(process);
+    // Disk Utility opens in front of the installer, which otherwise stays above every window.
+    m_window.setAlwaysOnTop(false);
+    updateButtons();
 }
 
 void InstallerWindow::fillSummary()

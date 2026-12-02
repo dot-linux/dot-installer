@@ -4,6 +4,8 @@
 #include "backend.h"
 #include "components.h"
 #include "installerwindow.h"
+
+#include "base/event_loop.h"
 #include "pages.h"
 
 #include "ui/application.h"
@@ -112,4 +114,28 @@ TEST(InstallerWindow, languages)
     window.window().grab();
     ui::TestInput::click(window.window(), back);
     EXPECT_EQ(window.step(), InstallerWindow::Step::Disk);
+
+    // Without manual partitioning the same button opens Disk Utility; the installer
+    // lets it in front and lists the disks again when it closes.
+    window.setManualPartitioning(false);
+    window.setDiskUtilityCommand({"/bin/sh", "-c", "exit 0"});
+    window.showStep(InstallerWindow::Step::Disk);
+    window.window().grab();
+    {
+        const ui::PointF button {kWindowMargin + 20, kWindowHeight - kWindowMargin - kButtonHeight / 2};
+        ui::TestInput::click(window.window(), button);
+        EXPECT_TRUE(window.diskUtilityRunning());
+        EXPECT_EQ(window.step(), InstallerWindow::Step::Disk);
+        auto* loop = dot::base::EventLoop::current();
+        ASSERT_NE(loop, nullptr);
+        const int poll = loop->startTimer(std::chrono::milliseconds(20), true, [&] {
+            if (!window.diskUtilityRunning())
+                loop->quit();
+        });
+        const int guard = loop->startTimer(std::chrono::seconds(5), false, [&] { loop->quit(); });
+        loop->run();
+        loop->stopTimer(poll);
+        loop->stopTimer(guard);
+        EXPECT_FALSE(window.diskUtilityRunning());
+    }
 }
